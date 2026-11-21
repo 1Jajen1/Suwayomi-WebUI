@@ -27,6 +27,7 @@ import { useNavBarContext } from '@/features/navigation-bar/NavbarContext.tsx';
 import { useMetadataServerSettings } from '@/features/settings/services/ServerSettingsMetadata.ts';
 import { NAVIGATION_BAR_ITEMS } from '@/features/navigation-bar/NavigationBar.constants.ts';
 import { NavigationBarUtil } from '@/features/navigation-bar/NavigationBar.util.ts';
+import { AuthManager } from '@/features/authentication/AuthManager.ts';
 
 export function DefaultNavBar() {
     const {
@@ -47,6 +48,7 @@ export function DefaultNavBar() {
     const handleBack = useBackButton();
     const isMobileWidth = MediaQuery.useIsMobileWidth();
     const isTabletWidth = MediaQuery.useIsTabletWidth();
+    const { isAuthRequired } = AuthManager.useSession();
 
     const {
         settings: { hideHistory },
@@ -56,7 +58,13 @@ export function DefaultNavBar() {
 
     const isNavBarCollapsible = !isMobileWidth && !isTabletWidth;
 
-    const isMainRoute = NAVIGATION_BAR_ITEMS.some(({ path, show }) => {
+    const isMainRoute = NAVIGATION_BAR_ITEMS.some((item) => {
+        // Action-only items (e.g. logout) are not routes; `as const` omits optional onClick.
+        if ('onClick' in item) {
+            return false;
+        }
+        const { path, show } = item;
+
         if (isMobileWidth && show === 'desktop') {
             return false;
         }
@@ -76,8 +84,9 @@ export function DefaultNavBar() {
                 hideBoth: false,
                 hideDesktop: isMobileWidth,
                 hideMobile: !isMobileWidth,
+                hideAuthSessionItems: isAuthRequired !== true,
             }),
-        [isMobileWidth, hideHistory],
+        [isMobileWidth, hideHistory, isAuthRequired],
     );
     const NavBarComponent = useMemo(() => (isMobileWidth ? MobileBottomBar : DesktopSideBar), [isMobileWidth]);
 

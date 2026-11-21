@@ -17,6 +17,7 @@ import { useTheme } from '@mui/material/styles';
 import type { ComponentProps } from 'react';
 import { useMemo } from 'react';
 import ListItem from '@mui/material/ListItem';
+import ListItemButton from '@mui/material/ListItemButton';
 import Badge from '@mui/material/Badge';
 import Typography from '@mui/material/Typography';
 import { useLingui } from '@lingui/react/macro';
@@ -27,6 +28,7 @@ export const NavigationBarItem = ({
     IconComponent,
     SelectedIconComponent,
     useBadge,
+    onClick,
     slots,
     isCollapsed,
 }: NavbarItem & {
@@ -40,7 +42,7 @@ export const NavigationBarItem = ({
     const theme = useTheme();
     const badgeInfo = useBadge?.();
 
-    const isActive = location.pathname.startsWith(path);
+    const isActive = !onClick && location.pathname.startsWith(path);
     const Icon = isActive ? SelectedIconComponent : IconComponent;
 
     const { listItemProps, listItemIconProps } = useMemo(
@@ -51,6 +53,67 @@ export const NavigationBarItem = ({
         [isCollapsed],
     );
 
+    const content = (
+        <CustomTooltip
+            title={
+                <>
+                    {t(title)}
+                    <br />
+                    {badgeInfo?.title}
+                </>
+            }
+            placement="right"
+        >
+            <ListItem sx={listItemProps}>
+                <ListItemIcon sx={listItemIconProps}>
+                    <Badge badgeContent={badgeInfo?.count} color="primary">
+                        <Icon
+                            sx={{
+                                color: isActive ? 'primary.dark' : undefined,
+                                ...theme.applyStyles('dark', {
+                                    color: isActive ? 'primary.light' : undefined,
+                                }),
+                            }}
+                        />
+                    </Badge>
+                </ListItemIcon>
+
+                <ListItemText
+                    primary={
+                        <TypographyMaxLines
+                            lines={1}
+                            variant={isCollapsed ? 'caption' : undefined}
+                            sx={{
+                                color: isActive ? 'primary.dark' : undefined,
+                                ...theme.applyStyles('dark', {
+                                    color: isActive ? 'primary.light' : undefined,
+                                }),
+                            }}
+                        >
+                            {t(title)}
+                        </TypographyMaxLines>
+                    }
+                    secondary={
+                        !isCollapsed && (
+                            <Typography variant="caption" color="textSecondary">
+                                {badgeInfo?.title}
+                            </Typography>
+                        )
+                    }
+                    sx={{ maxWidth: '100%', m: 0, display: 'flex', flexDirection: 'column' }}
+                />
+            </ListItem>
+        </CustomTooltip>
+    );
+
+    if (onClick) {
+        return (
+            <ListItemButton sx={{ p: 0, m: 0 }} onClick={onClick}>
+                {content}
+            </ListItemButton>
+        );
+    }
+
     return (
         <ListItemLink
             {...slots?.listItemLink}
@@ -58,56 +121,7 @@ export const NavigationBarItem = ({
             sx={{ p: 0, m: 0, ...slots?.listItemLink?.sx }}
             to={path}
         >
-            <CustomTooltip
-                title={
-                    <>
-                        {t(title)}
-                        <br />
-                        {badgeInfo?.title}
-                    </>
-                }
-                placement="right"
-            >
-                <ListItem sx={listItemProps}>
-                    <ListItemIcon sx={listItemIconProps}>
-                        <Badge badgeContent={badgeInfo?.count} color="primary">
-                            <Icon
-                                sx={{
-                                    color: isActive ? 'primary.dark' : undefined,
-                                    ...theme.applyStyles('dark', {
-                                        color: isActive ? 'primary.light' : undefined,
-                                    }),
-                                }}
-                            />
-                        </Badge>
-                    </ListItemIcon>
-
-                    <ListItemText
-                        primary={
-                            <TypographyMaxLines
-                                lines={1}
-                                variant={isCollapsed ? 'caption' : undefined}
-                                sx={{
-                                    color: isActive ? 'primary.dark' : undefined,
-                                    ...theme.applyStyles('dark', {
-                                        color: isActive ? 'primary.light' : undefined,
-                                    }),
-                                }}
-                            >
-                                {t(title)}
-                            </TypographyMaxLines>
-                        }
-                        secondary={
-                            !isCollapsed && (
-                                <Typography variant="caption" color="textSecondary">
-                                    {badgeInfo?.title}
-                                </Typography>
-                            )
-                        }
-                        sx={{ maxWidth: '100%', m: 0, display: 'flex', flexDirection: 'column' }}
-                    />
-                </ListItem>
-            </CustomTooltip>
+            {content}
         </ListItemLink>
     );
 };

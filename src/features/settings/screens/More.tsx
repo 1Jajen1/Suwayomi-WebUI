@@ -10,6 +10,7 @@ import { Fragment } from 'react';
 import List from '@mui/material/List';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
+import ListItemButton from '@mui/material/ListItemButton';
 import ListAltIcon from '@mui/icons-material/ListAlt';
 import Divider from '@mui/material/Divider';
 import { useLingui } from '@lingui/react/macro';
@@ -24,10 +25,12 @@ import type { NavbarItem } from '@/features/navigation-bar/NavigationBar.types.t
 import { NavBarItemMoreGroup } from '@/features/navigation-bar/NavigationBar.types.ts';
 import { useAppTitle } from '@/features/navigation-bar/hooks/useAppTitle.ts';
 import { STABLE_EMPTY_ARRAY } from '@/base/Base.constants.ts';
+import { AuthManager } from '@/features/authentication/AuthManager.ts';
 
 export const More = () => {
     const { t } = useLingui();
     const isMobileWidth = MediaQuery.useIsMobileWidth();
+    const { isAuthRequired } = AuthManager.useSession();
 
     useAppTitle(t`More`);
 
@@ -41,6 +44,7 @@ export const More = () => {
         hideBoth: true,
         hideDesktop: !isMobileWidth,
         hideMobile: isMobileWidth,
+        hideAuthSessionItems: isAuthRequired !== true,
     });
 
     const hiddenNavBarItemsByMoreGroup = Object.groupBy(hiddenNavBarItems, (item) => item.moreGroup);
@@ -66,17 +70,29 @@ export const More = () => {
         <List sx={{ p: 0 }}>
             {Object.entries(finalHiddenNavBarItemsByGroup).map(([group, items], index, list) => (
                 <Fragment key={group}>
-                    {items.map((item) => (
-                        <ListItemLink key={item.path} to={item.path}>
-                            <ListItemIcon>
-                                <item.IconComponent />
-                            </ListItemIcon>
-                            <ListItemText
-                                primary={t(item.moreTitle ?? item.title)}
-                                secondary={item.useBadge?.().title}
-                            />
-                        </ListItemLink>
-                    ))}
+                    {items.map((item) =>
+                        item.onClick ? (
+                            <ListItemButton key={item.path} onClick={item.onClick}>
+                                <ListItemIcon>
+                                    <item.IconComponent />
+                                </ListItemIcon>
+                                <ListItemText
+                                    primary={t(item.moreTitle ?? item.title)}
+                                    secondary={item.useBadge?.().title}
+                                />
+                            </ListItemButton>
+                        ) : (
+                            <ListItemLink key={item.path} to={item.path}>
+                                <ListItemIcon>
+                                    <item.IconComponent />
+                                </ListItemIcon>
+                                <ListItemText
+                                    primary={t(item.moreTitle ?? item.title)}
+                                    secondary={item.useBadge?.().title}
+                                />
+                            </ListItemLink>
+                        ),
+                    )}
                     {index !== list.length - 1 && <Divider />}
                 </Fragment>
             ))}

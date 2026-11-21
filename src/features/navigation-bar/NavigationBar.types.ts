@@ -24,7 +24,8 @@ export enum NavBarItemMoreGroup {
 }
 
 export interface NavbarItem {
-    path: StaticAppRoute;
+    /** Route path, or a stable id for action-only items (e.g. logout). */
+    path: StaticAppRoute | string;
     title: MessageDescriptor;
     moreTitle?: MessageDescriptor;
     SelectedIconComponent: OverridableComponent<SvgIconTypeMap<object, 'svg'>>;
@@ -32,8 +33,11 @@ export interface NavbarItem {
     show: 'mobile' | 'desktop' | 'both';
     moreGroup: NavBarItemMoreGroup;
     useBadge?: () => { count: number; title: string };
+    /** When set, the item runs this instead of navigating. */
+    onClick?: () => void;
+    /** Hide unless ui_login (or similar) requires an authenticated session. */
+    requireAuthSession?: boolean;
 }
-
 export type NavbarContextType = {
     // AppBar title
     title: string | React.ReactNode;

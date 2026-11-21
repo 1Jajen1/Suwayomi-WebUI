@@ -19,14 +19,18 @@ import GetAppOutlinedIcon from '@mui/icons-material/GetAppOutlined';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import SettingsIcon from '@mui/icons-material/Settings';
 import InfoIcon from '@mui/icons-material/Info';
+import LogoutIcon from '@mui/icons-material/Logout';
 import { useLingui } from '@lingui/react/macro';
 import { msg, plural } from '@lingui/core/macro';
 import type { NavbarItem } from '@/features/navigation-bar/NavigationBar.types.ts';
 import { NavBarItemMoreGroup } from '@/features/navigation-bar/NavigationBar.types.ts';
 import { AppRoutes } from '@/base/AppRoute.constants.ts';
-import { requestManager } from '@/lib/requests/RequestManager.ts';
+import { logoutToBreakglassLogin } from '@/features/authentication/Auth.utils.ts';
 import { STABLE_EMPTY_ARRAY } from '@/base/Base.constants.ts';
 import { DownloaderState } from '@/lib/graphql/generated/graphql-base.types.ts';
+import { requestManager } from '@/lib/requests/RequestManager.ts';
+
+export const NAV_BAR_LOGOUT_PATH = '#logout';
 
 type RestrictedNavBarItem<Show extends NavbarItem['show']> = Omit<NavbarItem, 'show'> & { show: Show };
 
@@ -125,6 +129,16 @@ const NAVIGATION_BAR_DESKTOP_ITEMS = [
         IconComponent: SettingsIcon,
         show: 'desktop',
         moreGroup: NavBarItemMoreGroup.SETTING_INFO,
+    },
+    {
+        path: NAV_BAR_LOGOUT_PATH,
+        title: msg`Log out`,
+        SelectedIconComponent: LogoutIcon,
+        IconComponent: LogoutIcon,
+        show: 'desktop',
+        moreGroup: NavBarItemMoreGroup.SETTING_INFO,
+        requireAuthSession: true,
+        onClick: logoutToBreakglassLogin,
     },
     {
         path: AppRoutes.about.path,

@@ -36,10 +36,17 @@ export class NavigationBarUtil {
 
     static filterItems(
         items: NavbarItem[],
-        { hideBoth, hideDesktop, hideMobile, ...filter }: FilterSettings,
+        {
+            hideBoth,
+            hideDesktop,
+            hideMobile,
+            hideAuthSessionItems,
+            ...filter
+        }: FilterSettings & { hideAuthSessionItems?: boolean },
     ): NavbarItem[] {
         return items
-            .filter((item) => !NavigationBarUtil.isPathRestricted(item.path, filter))
+            .filter((item) => !NavigationBarUtil.isPathRestricted(item.path as StaticAppRoute, filter))
+            .filter((item) => !(item.requireAuthSession && hideAuthSessionItems))
             .filter((item) => {
                 switch (item.show) {
                     case 'both':
