@@ -26,6 +26,7 @@ import { useMetadataServerSettings } from '@/features/settings/services/ServerSe
 import { MediaQuery } from '@/base/utils/MediaQuery.tsx';
 import { BrowseTab } from '@/features/browse/Browse.types.ts';
 import { LoginPage } from '@/features/authentication/screens/LoginPage.tsx';
+import { OidcCallbackPage } from '@/features/authentication/screens/OidcCallbackPage.tsx';
 import { SearchParam } from '@/base/Base.types.ts';
 import { ReactRouter } from '@/lib/react-router/ReactRouter.ts';
 import { AuthManager } from '@/features/authentication/AuthManager.ts';
@@ -127,19 +128,36 @@ const ScrollToTop = () => {
 
 const InitializeGuard = ({ children }: PropsWithChildren) => {
     const { t } = useLingui();
+    const location = useLocation();
     const { accessToken, refreshToken, isAuthRequired } = AuthManager.useSession();
 
     const { initialized, actions } = AppInitializer.useStatus();
 
+    // OIDC finishes via /auth/oidc/callback#code=… before JWTs exist. Full app init
+    // (getAbout) needs auth, so exchange the one-time code here first — and do not start
+    // AppInitializer until tokens exist (avoids Unauthorized races on the callback URL).
+    // Also defer when a login code is present even if a stale session remains in storage.
+    const isOidcCallback = location.pathname === AppRoutes.authentication.children.oidcCallback.path;
+    const oidcCodeInHash = new URLSearchParams(location.hash.replace(/^#/, '')).has(SearchParam.CODE);
+    const waitingForOidcExchange = isOidcCallback && (oidcCodeInHash || (!accessToken && !refreshToken));
+
     useEffect(() => {
+        if (waitingForOidcExchange) {
+            return undefined;
+        }
         void AppInitializer.start();
 
         return () => {
             AppInitializer.stop();
         };
-    }, []);
+    }, [waitingForOidcExchange]);
+
+    if (waitingForOidcExchange) {
+        return <OidcCallbackPage />;
+    }
 
     if (!accessToken && !refreshToken && isAuthRequired) {
+        // Keep the protected URL so LoginPage can pass it as OIDC ?redirect= (implicit).
         return <LoginPage redirect={false} />;
     }
 
@@ -224,7 +242,16 @@ const MainApp = () => {
                 <Routes>
                     <Route path={AppRoutes.authentication.match}>
                         <Route path={AppRoutes.authentication.children.login.match} element={<LoginPage />} />
+                        <Route
+                            path={AppRoutes.authentication.children.oidcCallback.match}
+                            element={<OidcCallbackPage />}
+                        />
                     </Route>
+                    {/* Legacy OIDC error redirects used /login; keep them working. */}
+                    <Route
+                        path="login"
+                        element={<Navigate to={AppRoutes.authentication.children.login.path} replace />}
+                    />
 
                     <Route element={<PrivateRoutes />}>
                         {/* General Routes */}

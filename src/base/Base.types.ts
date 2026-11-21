@@ -42,4 +42,9 @@ export enum SearchParam {
     TAB = 'tab',
     QUERY = 'query',
     REDIRECT = 'redirect',
+    LOCAL = 'local',
+    CODE = 'code',
+    OIDC_LINK_CODE = 'oidcLinkCode',
+    OIDC_ERROR = 'oidcError',
+    OIDC_LINK_ERROR = 'oidcLinkError',
 }

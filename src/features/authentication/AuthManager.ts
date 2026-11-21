@@ -75,7 +75,11 @@ export class AuthManager {
     static useIsAuthenticated(): boolean {
         const { isAuthRequired, accessToken, refreshToken } = AuthManager.useSession();
 
-        return !isAuthRequired || (isAuthRequired && (!!accessToken || !!refreshToken));
+        // null = not determined yet — do not treat as authenticated (avoids premature PrivateRoutes).
+        if (isAuthRequired === null) {
+            return false;
+        }
+        return !isAuthRequired || !!accessToken || !!refreshToken;
     }
 
     static isAuthInitialized(): boolean {

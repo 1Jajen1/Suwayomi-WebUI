@@ -40,6 +40,10 @@ export const AppRoutes = {
                 match: 'login',
                 path: '/auth/login',
             },
+            oidcCallback: {
+                match: 'oidc/callback',
+                path: '/auth/oidc/callback',
+            },
         },
     },
     about: {

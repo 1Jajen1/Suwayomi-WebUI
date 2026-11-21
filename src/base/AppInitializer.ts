@@ -6,6 +6,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
+import { CombinedGraphQLErrors } from '@apollo/client';
 import { requestManager } from '@/lib/requests/RequestManager.ts';
 import { d } from 'koration';
 import { ControlledPromise } from '@/lib/ControlledPromise.ts';
@@ -19,6 +20,18 @@ import type { MessageDescriptor } from '@lingui/core';
 import { useSyncExternalStore } from 'react';
 import { msg } from '@lingui/core/macro';
 import { getUniqueId } from '@/lib/HelperFunctions.ts';
+
+const isUnauthorizedError = (error: unknown): boolean => {
+    if (CombinedGraphQLErrors.is(error)) {
+        return error.errors.some((graphQLError) =>
+            graphQLError.message.includes('suwayomi.tachidesk.server.user.UnauthorizedException'),
+        );
+    }
+    if (error instanceof Error) {
+        return error.message.includes('UnauthorizedException');
+    }
+    return false;
+};
 
 type Action = {
     key: string;
@@ -56,17 +69,35 @@ export class AppInitializer {
             errorMessage: msg`Unable to determine authentication`,
             required: true,
             setup: async () => {
-                const response = await requestManager.getAbout().response;
+                try {
+                    const response = await requestManager.getAbout().response;
 
-                if (AuthManager.isAuthInitialized()) {
-                    return;
+                    if (AuthManager.isAuthInitialized()) {
+                        return;
+                    }
+
+                    assertIsDefined(response?.data);
+
+                    AuthManager.setAuthRequired(false);
+                    AuthManager.setAuthInitialized(true);
+                    requestManager.processQueues();
+                } catch (e) {
+                    // Unauthorized about + no tokens means login is required — that is a
+                    // successful determination, not an init failure (OIDC callback / login page).
+                    // Network / other failures must still surface as init errors.
+                    if (AuthManager.isAuthInitialized() && AuthManager.isAuthRequired()) {
+                        return;
+                    }
+
+                    if (isUnauthorizedError(e) && !AuthManager.getRefreshToken() && !AuthManager.getAccessToken()) {
+                        AuthManager.setAuthRequired(true);
+                        AuthManager.setAuthInitialized(true);
+                        requestManager.processQueues();
+                        return;
+                    }
+
+                    throw e;
                 }
-
-                assertIsDefined(response?.data);
-
-                AuthManager.setAuthRequired(false);
-                AuthManager.setAuthInitialized(true);
-                requestManager.processQueues();
             },
         },
         [
