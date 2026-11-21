@@ -64,6 +64,8 @@ import { getDateString } from '@/base/utils/DateHelper.ts';
 import { ListSubheader } from '@/base/components/lists/ListSubheader.tsx';
 import { Notifications } from '@/base/notification/Notifications.ts';
 import { BasicAuthDeprecationReminder } from '@/base/notification/BasicAuthDeprecationReminder.ts';
+import { OidcProvidersSetting } from '@/features/settings/components/OidcProvidersSetting.tsx';
+import { AccountAuthenticationSetting } from '@/features/settings/components/AccountAuthenticationSetting.tsx';
 
 const convertSyncDataToBackupFlags = (settings: ServerSettingsType): BackupFlagInclusionState => ({
     includeManga: settings.syncDataManga,
@@ -314,10 +316,11 @@ export const ServerSettings = () => {
                     isPassword
                 />
             </List>
+            <AccountAuthenticationSetting />
             <List
                 subheader={
-                    <ListSubheader component="div" id="server-settings-auth">
-                        {t`Authentication`}
+                    <ListSubheader component="div" id="server-settings-server-auth">
+                        {t`Server authentication`}
                     </ListSubheader>
                 }
             >
@@ -347,13 +350,13 @@ export const ServerSettings = () => {
                     disabled={authModeDisabled}
                 />
                 <TextSetting
-                    settingName={t`Username`}
+                    settingName={t`Built-in admin username`}
                     value={serverSettings.authUsername}
                     validate={(value) => serverSettings.authMode === AuthMode.None || !!value.trim()}
                     handleChange={(authUsername) => updateSetting('authUsername', authUsername)}
                 />
                 <TextSetting
-                    settingName={t`Password`}
+                    settingName={t`Built-in admin password`}
                     value={serverSettings.authPassword}
                     isPassword
                     validate={(value) => serverSettings.authMode === AuthMode.None || !!value.trim()}
@@ -388,6 +391,50 @@ export const ServerSettings = () => {
                             handleUpdate={(expiry) => updateSetting('jwtRefreshExpiry', d(expiry).days.toISOString())}
                             showSlider
                         />
+                        <ListItem>
+                            <ListItemText
+                                primary={t`OIDC enabled`}
+                                secondary={t`Offer OpenID Connect login alongside password login`}
+                            />
+                            <Switch
+                                edge="end"
+                                checked={serverSettings.oidcEnabled}
+                                onChange={(e) => updateSetting('oidcEnabled', e.target.checked)}
+                            />
+                        </ListItem>
+                        {serverSettings.oidcEnabled && (
+                            <>
+                                <TextSetting
+                                    settingName={t`OIDC redirect base URL`}
+                                    value={serverSettings.oidcRedirectBaseUrl}
+                                    handleChange={(oidcRedirectBaseUrl) =>
+                                        updateSetting('oidcRedirectBaseUrl', oidcRedirectBaseUrl)
+                                    }
+                                />
+                                <OidcProvidersSetting
+                                    providers={serverSettings.oidcProviders}
+                                    onChange={(oidcProviders) => updateSettings({ oidcProviders })}
+                                />
+                                <TextSetting
+                                    settingName={t`OIDC username claim`}
+                                    value={serverSettings.oidcUsernameClaim}
+                                    handleChange={(oidcUsernameClaim) =>
+                                        updateSetting('oidcUsernameClaim', oidcUsernameClaim)
+                                    }
+                                />
+                                <ListItem>
+                                    <ListItemText
+                                        primary={t`OIDC auto-provision users`}
+                                        secondary={t`Create a local user on first successful OIDC login`}
+                                    />
+                                    <Switch
+                                        edge="end"
+                                        checked={serverSettings.oidcAutoProvision}
+                                        onChange={(e) => updateSetting('oidcAutoProvision', e.target.checked)}
+                                    />
+                                </ListItem>
+                            </>
+                        )}
                     </>
                 )}
             </List>

@@ -61,6 +61,7 @@ const PRIVACY_UNSAFE_SERVER_SETTINGS: (keyof ServerSettings)[] = [
     'authPassword',
     'downloadConversions',
     'serveConversions',
+    'oidcProviders',
     'databaseUrl',
     'databaseUsername',
     'databasePassword',
