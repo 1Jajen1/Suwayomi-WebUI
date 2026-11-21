@@ -14,7 +14,8 @@ export enum BackupFlagGroup {
     SETTINGS = 'settings',
 }
 
-export type BackupFlag = keyof PartialBackupFlagsInput;
+/** User-settings backup flag exists in the schema but is not surfaced in the WebUI yet. */
+export type BackupFlag = Exclude<keyof PartialBackupFlagsInput, 'includeUserSettings'>;
 
 export type BackupFlagInclusionState = Record<BackupFlag, boolean>;
 

@@ -270,7 +270,13 @@ export class GraphQLClient extends BaseClient<ApolloClient, ApolloClient.Options
     }
 
     protected override shouldQueueRequest(operationName: string | undefined): boolean {
-        const authOperations = ['GET_ABOUT', 'USER_LOGIN', 'REFRESH_ACCESS_TOKEN'];
+        const authOperations = [
+            'GET_ABOUT',
+            'USER_LOGIN',
+            'REFRESH_ACCESS_TOKEN',
+            'GET_AUTH_METHODS',
+            'COMPLETE_OIDC_LOGIN',
+        ];
         if (authOperations.includes(operationName!)) {
             return false;
         }

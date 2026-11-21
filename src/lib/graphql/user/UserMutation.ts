@@ -24,3 +24,44 @@ export const REFRESH_ACCESS_TOKEN = gql`
         }
     }
 `;
+
+export const COMPLETE_OIDC_LOGIN = gql`
+    mutation COMPLETE_OIDC_LOGIN($code: String!, $clientVerifier: String!) {
+        completeOidcLogin(input: { code: $code, clientVerifier: $clientVerifier }) {
+            accessToken
+            refreshToken
+        }
+    }
+`;
+
+export const START_OIDC_LINK = gql`
+    mutation START_OIDC_LINK($providerId: String!) {
+        startOidcLink(input: { providerId: $providerId }) {
+            redirectUrl
+        }
+    }
+`;
+
+export const COMPLETE_OIDC_LINK = gql`
+    mutation COMPLETE_OIDC_LINK($code: String!) {
+        completeOidcLink(input: { code: $code }) {
+            providerId
+        }
+    }
+`;
+
+export const UNLINK_OIDC_PROVIDER = gql`
+    mutation UNLINK_OIDC_PROVIDER($providerId: String!) {
+        unlinkOidcProvider(input: { providerId: $providerId }) {
+            success
+        }
+    }
+`;
+
+export const SET_PASSWORD = gql`
+    mutation SET_PASSWORD($newPassword: String!, $oldPassword: String) {
+        setPassword(input: { newPassword: $newPassword, oldPassword: $oldPassword }) {
+            clientMutationId
+        }
+    }
+`;

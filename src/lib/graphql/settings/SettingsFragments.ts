@@ -77,6 +77,19 @@ export const SERVER_SETTINGS = gql`
         jwtAudience
         jwtTokenExpiry
         jwtRefreshExpiry
+        oidcEnabled
+        oidcRedirectBaseUrl
+        oidcProviders {
+            id
+            name
+            issuer
+            clientId
+            clientSecret
+            scopes
+            autoRedirect
+        }
+        oidcAutoProvision
+        oidcUsernameClaim
 
         # misc
         debugLogsEnabled

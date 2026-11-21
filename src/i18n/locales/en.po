@@ -434,6 +434,10 @@ msgstr "Add extension store"
 msgid "Add notes"
 msgstr "Add notes"
 
+#: src/features/settings/components/OidcProvidersSetting.tsx
+msgid "Add provider"
+msgstr "Add provider"
+
 #: src/features/manga/components/details/MangaDetails.tsx
 #: src/features/manga/components/MangaBadges.tsx
 #: src/features/reader/overlay/navigation/components/ReaderLibraryButton.tsx
@@ -523,7 +527,7 @@ msgstr "Artist"
 msgid "Ascending"
 msgstr "Ascending"
 
-#: src/features/settings/screens/ServerSettings.tsx
+#: src/features/settings/components/AccountAuthenticationSetting.tsx
 msgid "Authentication"
 msgstr "Authentication"
 
@@ -561,6 +565,10 @@ msgstr "Auto webtoon mode"
 #: src/features/downloads/screens/DownloadSettings.tsx
 msgid "Auto-download"
 msgstr "Auto-download"
+
+#: src/features/settings/components/OidcProvidersSetting.tsx
+msgid "Auto-redirect"
+msgstr "Auto-redirect"
 
 #: src/features/backup/screens/Backup.tsx
 msgid "Automated backup"
@@ -732,6 +740,14 @@ msgstr "Browser"
 msgid "Build time"
 msgstr "Build time"
 
+#: src/features/settings/screens/ServerSettings.tsx
+msgid "Built-in admin password"
+msgstr "Built-in admin password"
+
+#: src/features/settings/screens/ServerSettings.tsx
+msgid "Built-in admin username"
+msgstr "Built-in admin username"
+
 #: src/features/manga/components/cards/MangaCard.tsx
 msgid "Bulk migration manual search"
 msgstr "Bulk migration manual search"
@@ -794,6 +810,7 @@ msgstr "Can't migrate an entry to itself"
 #: src/features/migration/components/MigrationBulkSearchOptionsDialog.tsx
 #: src/features/migration/components/MigrationOptionsDialog.tsx
 #: src/features/reader/hotkeys/settings/components/RecordHotkey.tsx
+#: src/features/settings/components/AccountAuthenticationSetting.tsx
 #: src/features/settings/components/globalUpdate/GlobalUpdateSettingsEntries.tsx
 #: src/features/source/browse/components/SourceOptions.tsx
 #: src/features/source/components/SourceLanguageSelect.tsx
@@ -856,6 +873,14 @@ msgstr "Change categories"
 #: src/features/manga/Manga.constants.ts
 msgid "Change categories of selected"
 msgstr "Change categories of selected"
+
+#: src/features/settings/components/AccountAuthenticationSetting.tsx
+msgid "Change password"
+msgstr "Change password"
+
+#: src/features/settings/components/AccountAuthenticationSetting.tsx
+msgid "Change…"
+msgstr "Change…"
 
 #: src/features/app-updates/components/ServerUpdateChecker.tsx
 #: src/features/app-updates/components/VersionUpdateInfoDialog.tsx
@@ -974,6 +999,14 @@ msgstr "Client"
 msgid "Client data"
 msgstr "Client data"
 
+#: src/features/settings/components/OidcProvidersSetting.tsx
+msgid "Client ID"
+msgstr "Client ID"
+
+#: src/features/settings/components/OidcProvidersSetting.tsx
+msgid "Client secret"
+msgstr "Client secret"
+
 #: src/base/components/feedback/SnackbarWithDescription.tsx
 #: src/features/app-updates/components/VersionUpdateInfoDialog.tsx
 #: src/features/migration/components/migration-entry/MigrationDestinationEntry.tsx
@@ -1012,9 +1045,26 @@ msgstr "Compatible"
 msgid "Completed"
 msgstr "Completed"
 
+#: src/features/authentication/screens/OidcCallbackPage.tsx
+msgid "Completing sign-in…"
+msgstr "Completing sign-in…"
+
 #: src/features/settings/components/images/Processing.tsx
 msgid "Compression level"
 msgstr "Compression level"
+
+#: src/features/settings/components/OidcProvidersSetting.tsx
+msgid "Configure OpenID Connect identity providers"
+msgstr "Configure OpenID Connect identity providers"
+
+#: src/features/settings/components/AccountAuthenticationSetting.tsx
+msgid "Confirm new password"
+msgstr "Confirm new password"
+
+#. placeholder {0}: provider.name
+#: src/features/settings/components/AccountAuthenticationSetting.tsx
+msgid "Connect {0}"
+msgstr "Connect {0}"
 
 #: src/features/settings/components/images/Processing.tsx
 msgid "Connect timeout"
@@ -1116,6 +1166,10 @@ msgstr "Could not clear the cache"
 msgid "Could not clear WebView cookies and cache"
 msgstr "Could not clear WebView cookies and cache"
 
+#: src/features/authentication/screens/OidcCallbackPage.tsx
+msgid "Could not complete OIDC login"
+msgstr "Could not complete OIDC login"
+
 #: src/lib/HelperFunctions.ts
 msgid "Could not copy to clipboard"
 msgstr "Could not copy to clipboard"
@@ -1148,6 +1202,10 @@ msgstr "Could not find source. Check your installed extensions."
 #: src/features/browse/extensions/Extensions.tsx
 msgid "Could not install the extension"
 msgstr "Could not install the extension"
+
+#: src/features/settings/components/AccountAuthenticationSetting.tsx
+msgid "Could not link OIDC provider"
+msgstr "Could not link OIDC provider"
 
 #: src/features/category/screens/CategorySettings.tsx
 #: src/features/manga/hooks/useManageMangaLibraryState.tsx
@@ -1267,6 +1325,10 @@ msgstr "Could not save theme changes"
 msgid "Could not search source"
 msgstr "Could not search source"
 
+#: src/features/settings/components/AccountAuthenticationSetting.tsx
+msgid "Could not start OIDC link"
+msgstr "Could not start OIDC link"
+
 #: src/features/settings/screens/ServerSettings.tsx
 #: src/features/sync/components/SyncButton.tsx
 msgid "Could not start sync"
@@ -1281,9 +1343,17 @@ msgstr "Could not stop global update"
 msgid "Could not track manga"
 msgstr "Could not track manga"
 
+#: src/features/settings/components/AccountAuthenticationSetting.tsx
+msgid "Could not unlink OIDC provider"
+msgstr "Could not unlink OIDC provider"
+
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
 msgid "Could not untrack manga"
 msgstr "Could not untrack manga"
+
+#: src/features/settings/components/AccountAuthenticationSetting.tsx
+msgid "Could not update password"
+msgstr "Could not update password"
 
 #: src/features/app-updates/components/WebUIUpdateChecker.tsx
 msgid "Could not update WebUI"
@@ -1298,6 +1368,10 @@ msgstr "Could not validate backup"
 #: src/features/reader/hotkeys/settings/components/RecordHotkey.tsx
 msgid "Create"
 msgstr "Create"
+
+#: src/features/settings/screens/ServerSettings.tsx
+msgid "Create a local user on first successful OIDC login"
+msgstr "Create a local user on first successful OIDC login"
 
 #: src/features/backup/screens/Backup.tsx
 msgid "Create backup"
@@ -1331,6 +1405,14 @@ msgstr "Crimson"
 #: src/features/reader/settings/layout/ReaderLayoutSettings.tsx
 msgid "Crop borders"
 msgstr "Crop borders"
+
+#: src/features/settings/components/AccountAuthenticationSetting.tsx
+msgid "Current password"
+msgstr "Current password"
+
+#: src/features/settings/components/AccountAuthenticationSetting.tsx
+msgid "Current password is required"
+msgstr "Current password is required"
 
 #: src/features/migration/components/MigrationDestinationSourceList.tsx
 msgid "Current source"
@@ -1450,6 +1532,7 @@ msgstr "Default category when adding new manga to the library"
 #: src/features/reader/hotkeys/settings/components/Hotkey.tsx
 #: src/features/settings/components/images/KeyValueItem.tsx
 #: src/features/settings/components/images/Processing.tsx
+#: src/features/settings/components/OidcProvidersSetting.tsx
 #: src/features/source/browse/components/SourceOptions.tsx
 #: src/features/theme/components/ThemePreview.tsx
 msgid "Delete"
@@ -2100,6 +2183,14 @@ msgstr "How many chapters should get downloaded while reading."
 msgid "How much time FlareSolverr has to handle the request"
 msgstr "How much time FlareSolverr has to handle the request"
 
+#: src/features/settings/components/OidcProvidersSetting.tsx
+msgid "Id"
+msgstr "Id"
+
+#: src/features/authentication/Auth.utils.ts
+msgid "Identity provider error"
+msgstr "Identity provider error"
+
 #: src/features/migration/components/MigrationBulkSearchOptionsDialog.tsx
 msgid "If enabled, chooses the match furthest ahead.\n"
 "Otherwise, picks the first match by source priority."
@@ -2272,6 +2363,10 @@ msgstr "Invert tap zones"
 msgid "IP"
 msgstr "IP"
 
+#: src/features/settings/components/OidcProvidersSetting.tsx
+msgid "Issuer"
+msgstr "Issuer"
+
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "item"
 msgstr "item"
@@ -2429,6 +2524,14 @@ msgstr "Limit reader width"
 msgid "Limit the amount of new chapters that are going to get downloaded."
 msgstr "Limit the amount of new chapters that are going to get downloaded."
 
+#: src/features/authentication/Auth.utils.ts
+msgid "Link session expired — try again"
+msgstr "Link session expired — try again"
+
+#: src/features/authentication/Auth.utils.ts
+msgid "Linking was cancelled or denied"
+msgstr "Linking was cancelled or denied"
+
 #: src/features/settings/screens/About.tsx
 msgid "Links"
 msgstr "Links"
@@ -2453,6 +2556,10 @@ msgstr "Loading theme fonts…"
 #: src/base/components/settings/SelectSetting.tsx
 msgid "Loading…"
 msgstr "Loading…"
+
+#: src/features/authentication/screens/LoginPage.tsx
+msgid "Local login escape hatch (?local=1)"
+msgstr "Local login escape hatch (?local=1)"
 
 #: src/features/browse/sources/components/SourceCard.tsx
 #: src/features/manga/components/details/MangaDetails.tsx
@@ -2484,6 +2591,7 @@ msgid "Log in to {0}"
 msgstr "Log in to {0}"
 
 #: src/base/components/modals/LoginDialog.tsx
+#: src/features/navigation-bar/NavigationBar.constants.ts
 msgid "Log out"
 msgstr "Log out"
 
@@ -2513,6 +2621,10 @@ msgid "Manage your existing devices.\n"
 msgstr "Manage your existing devices.\n"
 "UI specific settings that are stored on the server are per device.\n"
 "This makes it possible to have e.g. different settings on a desktop and a smartphone"
+
+#: src/features/settings/components/AccountAuthenticationSetting.tsx
+msgid "Managed under Server authentication"
+msgstr "Managed under Server authentication"
 
 #: src/features/manga/screens/Manga.tsx
 #: src/features/reader/settings/behaviour/components/ReaderSettingExitMode.tsx
@@ -2741,6 +2853,7 @@ msgid "Multiply"
 msgstr "Multiply"
 
 #: src/features/settings/components/images/KeyValueItem.tsx
+#: src/features/settings/components/OidcProvidersSetting.tsx
 #: src/features/theme/components/CreateThemeDialog.tsx
 msgid "Name"
 msgstr "Name"
@@ -2753,6 +2866,10 @@ msgstr "Never"
 #: src/features/category/components/CreateOrEditCategoryDialog.tsx
 msgid "New category"
 msgstr "New category"
+
+#: src/features/settings/components/AccountAuthenticationSetting.tsx
+msgid "New password"
+msgstr "New password"
 
 #: src/features/reader/tap-zones/ReaderTapZone.constants.ts
 msgid "Next"
@@ -2783,6 +2900,14 @@ msgstr "No chapters matching filter"
 #: src/features/downloads/screens/DownloadQueue.tsx
 msgid "No downloads"
 msgstr "No downloads"
+
+#: src/features/authentication/Auth.utils.ts
+msgid "No local account for this identity"
+msgstr "No local account for this identity"
+
+#: src/features/authentication/screens/LoginPage.tsx
+msgid "No login methods are available"
+msgstr "No login methods are available"
 
 #: src/features/global-search/screens/SearchAll.tsx
 #: src/features/manga/components/MangaGrid.tsx
@@ -2876,10 +3001,50 @@ msgstr "Obsolete"
 msgid "OEL"
 msgstr "OEL"
 
+#: src/features/settings/screens/ServerSettings.tsx
+msgid "Offer OpenID Connect login alongside password login"
+msgstr "Offer OpenID Connect login alongside password login"
+
 #: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopOffsetDoubleSpread.tsx
 #: src/features/reader/settings/behaviour/ReaderBehaviourSettings.tsx
 msgid "Offset double spreads"
 msgstr "Offset double spreads"
+
+#: src/features/settings/screens/ServerSettings.tsx
+msgid "OIDC auto-provision users"
+msgstr "OIDC auto-provision users"
+
+#: src/features/settings/screens/ServerSettings.tsx
+msgid "OIDC enabled"
+msgstr "OIDC enabled"
+
+#: src/features/settings/components/AccountAuthenticationSetting.tsx
+msgid "OIDC link response was empty"
+msgstr "OIDC link response was empty"
+
+#: src/features/authentication/screens/LoginPage.tsx
+msgid "OIDC login failed"
+msgstr "OIDC login failed"
+
+#: src/features/settings/components/AccountAuthenticationSetting.tsx
+msgid "OIDC provider linked"
+msgstr "OIDC provider linked"
+
+#: src/features/settings/components/AccountAuthenticationSetting.tsx
+msgid "OIDC provider unlinked"
+msgstr "OIDC provider unlinked"
+
+#: src/features/settings/components/OidcProvidersSetting.tsx
+msgid "OIDC providers"
+msgstr "OIDC providers"
+
+#: src/features/settings/screens/ServerSettings.tsx
+msgid "OIDC redirect base URL"
+msgstr "OIDC redirect base URL"
+
+#: src/features/settings/screens/ServerSettings.tsx
+msgid "OIDC username claim"
+msgstr "OIDC username claim"
 
 #: src/base/components/inputs/LanguageSelect.tsx
 #: src/base/components/modals/ConfirmDialog.tsx
@@ -2897,6 +3062,7 @@ msgstr "Offset double spreads"
 #: src/features/category/components/CategorySelect.tsx
 #: src/features/chapter/services/Chapters.ts
 #: src/features/manga/services/Mangas.ts
+#: src/features/settings/components/AccountAuthenticationSetting.tsx
 #: src/features/settings/components/globalUpdate/GlobalUpdateSettingsEntries.tsx
 #: src/features/source/browse/components/SourceOptions.tsx
 #: src/features/source/components/SourceLanguageSelect.tsx
@@ -2981,6 +3147,7 @@ msgstr "Open website"
 msgid "Options"
 msgstr "Options"
 
+#: src/features/authentication/screens/LoginPage.tsx
 #: src/features/library/components/LibraryOptionsPanel.tsx
 msgid "or"
 msgstr "or"
@@ -3029,9 +3196,22 @@ msgid "Parallel source requests"
 msgstr "Parallel source requests"
 
 #: src/base/components/inputs/PasswordTextField.tsx
+#: src/features/settings/components/AccountAuthenticationSetting.tsx
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Password"
 msgstr "Password"
+
+#: src/features/settings/components/AccountAuthenticationSetting.tsx
+msgid "Password must not be blank"
+msgstr "Password must not be blank"
+
+#: src/features/settings/components/AccountAuthenticationSetting.tsx
+msgid "Password updated. Please sign in again."
+msgstr "Password updated. Please sign in again."
+
+#: src/features/settings/components/AccountAuthenticationSetting.tsx
+msgid "Passwords do not match"
+msgstr "Passwords do not match"
 
 #: src/features/navigation-bar/NavigationBar.constants.ts
 msgid "Paused — {count} remaining"
@@ -3118,6 +3298,15 @@ msgstr "Progress bar style"
 msgid "Prompt"
 msgstr "Prompt"
 
+#. placeholder {0}: index + 1
+#: src/features/settings/components/OidcProvidersSetting.tsx
+msgid "Provider {0}"
+msgstr "Provider {0}"
+
+#: src/features/authentication/Auth.utils.ts
+msgid "Provider already linked"
+msgstr "Provider already linked"
+
 #: src/features/manga/Manga.constants.ts
 msgid "Publishing finished"
 msgstr "Publishing finished"
@@ -3190,6 +3379,10 @@ msgstr "Recorded hotkeys: {0}"
 #: src/features/reader/filters/settings/components/ReaderSettingRGBA.tsx
 msgid "Red"
 msgstr "Red"
+
+#: src/features/settings/components/OidcProvidersSetting.tsx
+msgid "Redirect login to this provider automatically"
+msgstr "Redirect login to this provider automatically"
 
 #: src/features/app-updates/components/WebUIUpdateChecker.tsx
 msgid "Refresh"
@@ -3363,6 +3556,10 @@ msgstr "Scanlator"
 msgid "Schema"
 msgstr "Schema"
 
+#: src/features/settings/components/OidcProvidersSetting.tsx
+msgid "Scopes"
+msgstr "Scopes"
+
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
 #: src/features/tracker/components/cards/TrackerMangaCard.tsx
 msgid "Score"
@@ -3505,6 +3702,10 @@ msgid "Server address"
 msgstr "Server address"
 
 #: src/features/settings/screens/ServerSettings.tsx
+msgid "Server authentication"
+msgstr "Server authentication"
+
+#: src/features/settings/screens/ServerSettings.tsx
 msgid "Server bindings"
 msgstr "Server bindings"
 
@@ -3527,6 +3728,10 @@ msgstr "Server version {0} ({1}) available for download"
 msgid "Server was updated to version {version} ({0})"
 msgstr "Server was updated to version {version} ({0})"
 
+#: src/features/settings/components/AccountAuthenticationSetting.tsx
+msgid "Set a local password for break-glass login alongside OIDC."
+msgstr "Set a local password for break-glass login alongside OIDC."
+
 #: src/features/theme/components/CreateThemeDialog.tsx
 msgid "Set as active theme"
 msgstr "Set as active theme"
@@ -3534,6 +3739,14 @@ msgstr "Set as active theme"
 #: src/features/category/components/CategorySelect.tsx
 msgid "Set categories"
 msgstr "Set categories"
+
+#: src/features/settings/components/AccountAuthenticationSetting.tsx
+msgid "Set password"
+msgstr "Set password"
+
+#: src/features/settings/components/AccountAuthenticationSetting.tsx
+msgid "Set…"
+msgstr "Set…"
 
 #: src/features/settings/screens/Appearance.tsx
 msgid "Sets the manga thumbnail as the background image on the manga page"
@@ -3647,6 +3860,14 @@ msgstr "Shows a dialog in case the version got updated. This dialog will be show
 msgid "Shows a dialog in case the version of the server has changed"
 msgstr "Shows a dialog in case the version of the server has changed"
 
+#: src/features/authentication/Auth.utils.ts
+msgid "Sign-in session expired — try again"
+msgstr "Sign-in session expired — try again"
+
+#: src/features/authentication/Auth.utils.ts
+msgid "Sign-in was cancelled or denied"
+msgstr "Sign-in was cancelled or denied"
+
 #: src/features/settings/Settings.constants.ts
 msgid "Simple Login"
 msgstr "Simple Login"
@@ -3706,6 +3927,10 @@ msgstr "SOCKS username"
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "SOCKS version"
 msgstr "SOCKS version"
+
+#: src/features/authentication/Auth.utils.ts
+msgid "Something went wrong"
+msgstr "Something went wrong"
 
 #: src/base/components/feedback/ErrorBoundary.tsx
 msgid "Something went wrong\n"
@@ -4014,6 +4239,10 @@ msgstr "These options are slow and dangerous and may lead to restrictions from s
 msgid "Third to last read chapter"
 msgstr "Third to last read chapter"
 
+#: src/features/settings/components/AccountAuthenticationSetting.tsx
+msgid "This account has no local password. Keep at least one sign-in method linked."
+msgstr "This account has no local password. Keep at least one sign-in method linked."
+
 #: src/features/browse/screens/BrowseSettings.tsx
 msgid "This does not prevent unofficial or potentially incorrectly flagged extensions from surfacing NSFW (18+) content within the app."
 msgstr "This does not prevent unofficial or potentially incorrectly flagged extensions from surfacing NSFW (18+) content within the app."
@@ -4021,6 +4250,10 @@ msgstr "This does not prevent unofficial or potentially incorrectly flagged exte
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "This icon will be shown on the system that is running the server"
 msgstr "This icon will be shown on the system that is running the server"
+
+#: src/features/authentication/Auth.utils.ts
+msgid "This identity is linked to another account"
+msgstr "This identity is linked to another account"
 
 #: src/features/app-updates/components/VersionInfo.tsx
 msgid "This is the latest version"
@@ -4208,6 +4441,14 @@ msgstr "Unknown"
 msgid "Unknown source"
 msgstr "Unknown source"
 
+#: src/features/settings/components/AccountAuthenticationSetting.tsx
+msgid "Unlink"
+msgstr "Unlink"
+
+#: src/features/settings/components/AccountAuthenticationSetting.tsx
+msgid "Unlink {name}?"
+msgstr "Unlink {name}?"
+
 #: src/features/browse/sources/components/SourceCard.tsx
 msgid "Unpin source"
 msgstr "Unpin source"
@@ -4326,6 +4567,7 @@ msgstr "Use the version that was delivered with the server release"
 
 #: src/base/components/modals/LoginDialog.tsx
 #: src/features/authentication/screens/LoginPage.tsx
+#: src/features/settings/components/AccountAuthenticationSetting.tsx
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Username"
 msgstr "Username"
@@ -4475,6 +4717,14 @@ msgstr "You have not read any series yet."
 #: src/features/browse/extensions/Extensions.tsx
 msgid "You have to add a extension store to be able to install extensions"
 msgstr "You have to add a extension store to be able to install extensions"
+
+#: src/features/settings/components/AccountAuthenticationSetting.tsx
+msgid "You will be signed out on all devices after changing your password."
+msgstr "You will be signed out on all devices after changing your password."
+
+#: src/features/settings/components/AccountAuthenticationSetting.tsx
+msgid "You will no longer be able to sign in with this provider. Unlink is refused if it would lock you out of the account."
+msgstr "You will no longer be able to sign in with this provider. Unlink is refused if it would lock you out of the account."
 
 #: src/features/settings/Settings.constants.ts
 msgid "Your browser will prompt you to enter credentials with a dialog."

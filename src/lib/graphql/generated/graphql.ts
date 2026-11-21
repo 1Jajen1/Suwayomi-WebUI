@@ -3141,6 +3141,10 @@ export type ServerSettingsFragment = {
     jwtAudience: string;
     jwtTokenExpiry: string;
     jwtRefreshExpiry: string;
+    oidcEnabled: boolean;
+    oidcRedirectBaseUrl: string;
+    oidcAutoProvision: boolean;
+    oidcUsernameClaim: string;
     debugLogsEnabled: boolean;
     systemTrayEnabled: boolean;
     maxLogFileSize: string;
@@ -3212,6 +3216,16 @@ export type ServerSettingsFragment = {
         connectTimeout: string | null;
         headers: Array<{ __typename: 'SettingsDownloadConversionHeaderType'; name: string; value: string }> | null;
     }>;
+    oidcProviders: Array<{
+        __typename: 'SettingsOidcProviderType';
+        id: string;
+        name: string;
+        issuer: string;
+        clientId: string;
+        clientSecret: string;
+        scopes: string;
+        autoRedirect: boolean;
+    }>;
 };
 
 export type ResetServerSettingsMutationVariables = Exact<{
@@ -3256,6 +3270,10 @@ export type ResetServerSettingsMutation = {
             jwtAudience: string;
             jwtTokenExpiry: string;
             jwtRefreshExpiry: string;
+            oidcEnabled: boolean;
+            oidcRedirectBaseUrl: string;
+            oidcAutoProvision: boolean;
+            oidcUsernameClaim: string;
             debugLogsEnabled: boolean;
             systemTrayEnabled: boolean;
             maxLogFileSize: string;
@@ -3334,6 +3352,16 @@ export type ResetServerSettingsMutation = {
                     name: string;
                     value: string;
                 }> | null;
+            }>;
+            oidcProviders: Array<{
+                __typename: 'SettingsOidcProviderType';
+                id: string;
+                name: string;
+                issuer: string;
+                clientId: string;
+                clientSecret: string;
+                scopes: string;
+                autoRedirect: boolean;
             }>;
         };
     };
@@ -3381,6 +3409,10 @@ export type UpdateServerSettingsMutation = {
             jwtAudience: string;
             jwtTokenExpiry: string;
             jwtRefreshExpiry: string;
+            oidcEnabled: boolean;
+            oidcRedirectBaseUrl: string;
+            oidcAutoProvision: boolean;
+            oidcUsernameClaim: string;
             debugLogsEnabled: boolean;
             systemTrayEnabled: boolean;
             maxLogFileSize: string;
@@ -3460,6 +3492,16 @@ export type UpdateServerSettingsMutation = {
                     value: string;
                 }> | null;
             }>;
+            oidcProviders: Array<{
+                __typename: 'SettingsOidcProviderType';
+                id: string;
+                name: string;
+                issuer: string;
+                clientId: string;
+                clientSecret: string;
+                scopes: string;
+                autoRedirect: boolean;
+            }>;
         };
     };
 };
@@ -3502,6 +3544,10 @@ export type GetServerSettingsQuery = {
         jwtAudience: string;
         jwtTokenExpiry: string;
         jwtRefreshExpiry: string;
+        oidcEnabled: boolean;
+        oidcRedirectBaseUrl: string;
+        oidcAutoProvision: boolean;
+        oidcUsernameClaim: string;
         debugLogsEnabled: boolean;
         systemTrayEnabled: boolean;
         maxLogFileSize: string;
@@ -3572,6 +3618,16 @@ export type GetServerSettingsQuery = {
             callTimeout: string | null;
             connectTimeout: string | null;
             headers: Array<{ __typename: 'SettingsDownloadConversionHeaderType'; name: string; value: string }> | null;
+        }>;
+        oidcProviders: Array<{
+            __typename: 'SettingsOidcProviderType';
+            id: string;
+            name: string;
+            issuer: string;
+            clientId: string;
+            clientSecret: string;
+            scopes: string;
+            autoRedirect: boolean;
         }>;
     };
 };
@@ -5159,6 +5215,23 @@ export type UpdaterSubscription = {
     };
 };
 
+export type GetAuthMethodsQueryVariables = Exact<{ [key: string]: never }>;
+
+export type GetAuthMethodsQuery = {
+    __typename: 'Query';
+    authMethods: {
+        __typename: 'AuthMethodsPayload';
+        passwordLogin: boolean;
+        providers: Array<{
+            __typename: 'OidcProviderAuthMethod';
+            id: string;
+            name: string;
+            loginPath: string;
+            autoRedirect: boolean;
+        }>;
+    };
+};
+
 export type UserLoginMutationVariables = Exact<{
     password: string;
     username: string;
@@ -5176,6 +5249,73 @@ export type RefreshAccessTokenMutationVariables = Exact<{
 export type RefreshAccessTokenMutation = {
     __typename: 'Mutation';
     refreshToken: { __typename: 'RefreshTokenPayload'; accessToken: string };
+};
+
+export type CompleteOidcLoginMutationVariables = Exact<{
+    code: string;
+    clientVerifier: string;
+}>;
+
+export type CompleteOidcLoginMutation = {
+    __typename: 'Mutation';
+    completeOidcLogin: { __typename: 'CompleteOidcLoginPayload'; accessToken: string; refreshToken: string };
+};
+
+export type StartOidcLinkMutationVariables = Exact<{
+    providerId: string;
+}>;
+
+export type StartOidcLinkMutation = {
+    __typename: 'Mutation';
+    startOidcLink: { __typename: 'StartOidcLinkPayload'; redirectUrl: string };
+};
+
+export type CompleteOidcLinkMutationVariables = Exact<{
+    code: string;
+}>;
+
+export type CompleteOidcLinkMutation = {
+    __typename: 'Mutation';
+    completeOidcLink: { __typename: 'CompleteOidcLinkPayload'; providerId: string };
+};
+
+export type UnlinkOidcProviderMutationVariables = Exact<{
+    providerId: string;
+}>;
+
+export type UnlinkOidcProviderMutation = {
+    __typename: 'Mutation';
+    unlinkOidcProvider: { __typename: 'UnlinkOidcProviderPayload'; success: boolean };
+};
+
+export type GetOidcAccountStatusQueryVariables = Exact<{ [key: string]: never }>;
+
+export type GetOidcAccountStatusQuery = {
+    __typename: 'Query';
+    oidcAccountStatus: {
+        __typename: 'OidcAccountStatusPayload';
+        userId: number;
+        username: string;
+        hasLocalPassword: boolean;
+        linkedProviders: Array<{
+            __typename: 'LinkedOidcProvider';
+            providerId: string;
+            name: string;
+            issuer: string;
+            subject: string;
+        }>;
+        availableProviders: Array<{ __typename: 'OidcProviderAuthMethod'; id: string; name: string }>;
+    };
+};
+
+export type SetPasswordMutationVariables = Exact<{
+    newPassword: string;
+    oldPassword?: Types.InputMaybe<string>;
+}>;
+
+export type SetPasswordMutation = {
+    __typename: 'Mutation';
+    setPassword: { __typename: 'SetPasswordPayload'; clientMutationId: string | null };
 };
 
 export type WebviewClearCacheCookiesMutationVariables = Exact<{ [key: string]: never }>;

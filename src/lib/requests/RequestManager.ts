@@ -198,6 +198,20 @@ import type {
     UpdateWebuiMutationVariables,
     UserLoginMutation,
     UserLoginMutationVariables,
+    GetAuthMethodsQuery,
+    GetAuthMethodsQueryVariables,
+    CompleteOidcLoginMutation,
+    CompleteOidcLoginMutationVariables,
+    CompleteOidcLinkMutation,
+    CompleteOidcLinkMutationVariables,
+    GetOidcAccountStatusQuery,
+    GetOidcAccountStatusQueryVariables,
+    StartOidcLinkMutation,
+    StartOidcLinkMutationVariables,
+    UnlinkOidcProviderMutation,
+    UnlinkOidcProviderMutationVariables,
+    SetPasswordMutation,
+    SetPasswordMutationVariables,
     ValidateBackupQuery,
     ValidateBackupQueryVariables,
     WebuiUpdateSubscription,
@@ -344,7 +358,16 @@ import { CHAPTER_META_FIELDS } from '@/lib/graphql/chapter/ChapterFragments.ts';
 import type { MetadataMigrationSettings } from '@/features/migration/Migration.types.ts';
 import type { MangaIdInfo } from '@/features/manga/Manga.types.ts';
 import { updateMetadataList } from '@/features/metadata/services/MetadataApolloCacheHandler.ts';
-import { USER_LOGIN, REFRESH_ACCESS_TOKEN } from '@/lib/graphql/user/UserMutation.ts';
+import {
+    USER_LOGIN,
+    REFRESH_ACCESS_TOKEN,
+    COMPLETE_OIDC_LOGIN,
+    COMPLETE_OIDC_LINK,
+    START_OIDC_LINK,
+    UNLINK_OIDC_PROVIDER,
+    SET_PASSWORD,
+} from '@/lib/graphql/user/UserMutation.ts';
+import { GET_AUTH_METHODS, GET_OIDC_ACCOUNT_STATUS } from '@/lib/graphql/user/AuthQuery.ts';
 import { AuthManager } from '@/features/authentication/AuthManager.ts';
 import { useLocalStorage } from '@/base/hooks/useStorage.tsx';
 import { KO_SYNC_LOGIN, KO_SYNC_LOGOUT } from '@/lib/graphql/koreader/KoreaderSyncMutation.ts';
@@ -4062,6 +4085,60 @@ export class RequestManager {
         options?: MutationHookOptions<UserLoginMutation, UserLoginMutationVariables>,
     ): AbortableApolloUseMutationResponse<UserLoginMutation, UserLoginMutationVariables> {
         return this.doRequest(GQLMethod.USE_MUTATION, USER_LOGIN, undefined, options);
+    }
+
+    public useGetAuthMethods(
+        options?: QueryHookOptions<GetAuthMethodsQuery, GetAuthMethodsQueryVariables>,
+    ): AbortableApolloUseQueryResponse<GetAuthMethodsQuery, GetAuthMethodsQueryVariables> {
+        return this.doRequest(GQLMethod.USE_QUERY, GET_AUTH_METHODS, undefined, options);
+    }
+
+    public completeOidcLogin(
+        code: string,
+        clientVerifier: string,
+        options?: MutationOptions<CompleteOidcLoginMutation, CompleteOidcLoginMutationVariables>,
+    ): AbortableApolloMutationResponse<CompleteOidcLoginMutation> {
+        return this.doRequest(GQLMethod.MUTATION, COMPLETE_OIDC_LOGIN, { code, clientVerifier }, options);
+    }
+
+    public useGetOidcAccountStatus(
+        options?: QueryHookOptions<GetOidcAccountStatusQuery, GetOidcAccountStatusQueryVariables>,
+    ): AbortableApolloUseQueryResponse<GetOidcAccountStatusQuery, GetOidcAccountStatusQueryVariables> {
+        return this.doRequest(GQLMethod.USE_QUERY, GET_OIDC_ACCOUNT_STATUS, undefined, options);
+    }
+
+    public startOidcLink(
+        providerId: string,
+        options?: MutationOptions<StartOidcLinkMutation, StartOidcLinkMutationVariables>,
+    ): AbortableApolloMutationResponse<StartOidcLinkMutation> {
+        return this.doRequest(GQLMethod.MUTATION, START_OIDC_LINK, { providerId }, options);
+    }
+
+    public completeOidcLink(
+        code: string,
+        options?: MutationOptions<CompleteOidcLinkMutation, CompleteOidcLinkMutationVariables>,
+    ): AbortableApolloMutationResponse<CompleteOidcLinkMutation> {
+        return this.doRequest(GQLMethod.MUTATION, COMPLETE_OIDC_LINK, { code }, options);
+    }
+
+    public unlinkOidcProvider(
+        providerId: string,
+        options?: MutationOptions<UnlinkOidcProviderMutation, UnlinkOidcProviderMutationVariables>,
+    ): AbortableApolloMutationResponse<UnlinkOidcProviderMutation> {
+        return this.doRequest(GQLMethod.MUTATION, UNLINK_OIDC_PROVIDER, { providerId }, options);
+    }
+
+    public setPassword(
+        newPassword: string,
+        oldPassword?: string | null,
+        options?: MutationOptions<SetPasswordMutation, SetPasswordMutationVariables>,
+    ): AbortableApolloMutationResponse<SetPasswordMutation> {
+        return this.doRequest(
+            GQLMethod.MUTATION,
+            SET_PASSWORD,
+            { newPassword, oldPassword: oldPassword ?? null },
+            options,
+        );
     }
 
     public startSync(
